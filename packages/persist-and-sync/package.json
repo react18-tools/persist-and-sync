@@ -30,7 +30,7 @@
 		"@vitejs/plugin-react": "^6.3.1",
 		"@vitest/coverage-v8": "^5.1.2",
 		"jsdom": "^31.0.1",
-		"octokit": "^5.0.5",
+		"octokit": "^5.0.7",
 		"typescript": "^7.0.2",
 		"vitest": "^5.1.2",
 		"zustand": "^5.1.0"

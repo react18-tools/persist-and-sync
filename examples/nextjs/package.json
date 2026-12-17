@@ -9,14 +9,14 @@
 		"lint": "next lint"
 	},
 	"dependencies": {
-		"next": "^16.5.2",
+		"next": "^16.5.3",
 		"persist-and-sync": "workspace:*",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"zustand": "^5.1.0"
 	},
 	"devDependencies": {
-		"@next/eslint-plugin-next": "^16.5.2",
+		"@next/eslint-plugin-next": "^16.5.3",
 		"@types/node": "^26.6.12",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",

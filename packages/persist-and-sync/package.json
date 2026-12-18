@@ -31,7 +31,7 @@
 		"@vitest/coverage-v8": "^5.1.2",
 		"jsdom": "^31.3.0",
 		"octokit": "^5.0.7",
-		"typescript": "^7.0.2",
+		"typescript": "^7.1.2",
 		"vitest": "^5.1.2",
 		"zustand": "^5.1.0"
 	},

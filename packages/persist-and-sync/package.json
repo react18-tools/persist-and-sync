@@ -27,7 +27,7 @@
 	"devDependencies": {
 		"@testing-library/react": "^16.3.3",
 		"@types/node": "^26.6.12",
-		"@vitejs/plugin-react": "^6.3.1",
+		"@vitejs/plugin-react": "^6.4.0",
 		"@vitest/coverage-v8": "^5.1.2",
 		"jsdom": "^31.3.0",
 		"octokit": "^5.0.7",

@@ -33,7 +33,7 @@
 		"octokit": "^5.0.7",
 		"typescript": "^7.1.2",
 		"vitest": "^5.1.2",
-		"zustand": "^5.1.0"
+		"zustand": "^5.1.1"
 	},
 	"peerDependencies": {
 		"zustand": ">=3"

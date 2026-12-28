@@ -2,8 +2,11 @@ import { StateCreator } from "zustand";
 
 export type StorageType = "localStorage" | "sessionStorage" | "cookies";
 
-export interface PersistNSyncOptionsType {
+export interface PersistNSyncOptionsType extends PersistNSyncRuntimeOptions {
 	name: string;
+}
+
+export interface PersistNSyncRuntimeOptions {
 	/** @deprecated */
 	regExpToIgnore?: RegExp;
 	include?: (string | RegExp)[];
@@ -70,8 +73,17 @@ export const persistNSync: PersistNSyncType = (stateCreator, options) => (set, g
 
 	const set_: typeof set = (newStateOrPartialOrFunction, replace) => {
 		const prevState = get() as Record<string, any>;
+		type Updater = (state: typeof prevState) => Record<string, any>;
+		const update =
+			typeof newStateOrPartialOrFunction === "function"
+				? (newStateOrPartialOrFunction as Updater)(prevState)
+				: newStateOrPartialOrFunction;
+		const runtime = (update as Record<string, any>)?.__persistNSyncOptions;
+		if (runtime && "name" in runtime && runtime.name !== options.name) {
+			throw new Error("Cannot change the store name at runtime");
+		}
 		// @ts-expect-error -- Zustand v5 introduced stricter type checking
-		set(newStateOrPartialOrFunction, replace);
+		set(update, replace);
 		const newState = get() as Record<string, any>;
 		saveAndSync({ newState, prevState, options });
 	};
@@ -126,10 +138,9 @@ function saveAndSync({ newState, prevState, options }: SaveAndSyncProps) {
 		const prevStorage = prevState.__persistNSyncOptions?.storage || options.storage;
 		const newStorage = newState.__persistNSyncOptions?.storage || options.storage;
 		if (prevStorage !== newStorage) {
-			const name = prevState.__persistNSyncOptions.name || options.name;
-			clearStorage(name, prevStorage);
+			clearStorage(options.name, prevStorage);
 		}
-		Object.assign(options, newState.__persistNSyncOptions);
+		Object.assign(options, newState.__persistNSyncOptions, { name: options.name });
 	}
 
 	/** temporarily support `regExpToIgnore` */

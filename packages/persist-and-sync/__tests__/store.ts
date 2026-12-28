@@ -1,5 +1,5 @@
 import { create } from "../vitest.setup";
-import { PersistNSyncOptionsType, persistNSync } from "../src";
+import { PersistNSyncRuntimeOptions, persistNSync } from "../src";
 
 interface MyStoreType {
 	count: number;
@@ -35,13 +35,13 @@ export const useCookieStore = create<MyStoreType>(
 interface StoreWithOptions {
 	count: number;
 	_count: number;
-	__persistNSyncOptions: PersistNSyncOptionsType;
+	__persistNSyncOptions: PersistNSyncRuntimeOptions;
 	setCount: (c: number) => void;
 	set_Count: (c: number) => void;
-	setOptions: (__persistNSyncOptions: PersistNSyncOptionsType) => void;
+	setOptions: (__persistNSyncOptions: PersistNSyncRuntimeOptions) => void;
 }
 
-const defaultOptions = { name: "example", include: [/count/], exclude: [/^_/] };
+const defaultOptions = { include: [/count/], exclude: [/^_/] };
 
 export const useStoreWithOptions = create<StoreWithOptions>(
 	persistNSync(
@@ -53,6 +53,6 @@ export const useStoreWithOptions = create<StoreWithOptions>(
 			set_Count: _count => set(state => ({ ...state, _count })),
 			setOptions: __persistNSyncOptions => set(state => ({ ...state, __persistNSyncOptions })),
 		}),
-		defaultOptions,
+		{ name: "example", ...defaultOptions },
 	),
 );

@@ -42,6 +42,15 @@ describe.concurrent("Persist and Sync", () => {
 		expect(localStorage.getItem("example")).toContain('"_count":10');
 	});
 
+	test("reject a new name before changing the store", ({ expect }) => {
+		const before = useStoreWithOptions.getState();
+		expect(() => {
+			// @ts-expect-error -- runtime options must not include name
+			before.setOptions({ name: "another-store", storage: "sessionStorage" });
+		}).toThrow("Cannot change the store name at runtime");
+		expect(useStoreWithOptions.getState()).toBe(before);
+	});
+
 	test("Change storage type", async ({ expect }) => {
 		const { result } = renderHook(() => useStoreWithOptions());
 		act(() => result.current.setCount(6));

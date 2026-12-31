@@ -102,7 +102,7 @@ export const useMyStore = create<MyStoreType>()(
 
 ### Updating options at runtime
 
-Since version 1.2, you can also update the options at runTime by setting `__persistNSyncOptions` in your Zustand state.
+Use `PersistNSyncRuntimeOptions` for the `__persistNSyncOptions` field in your Zustand state. Set `name` only when creating the store. Changing it at runtime throws before the update is applied.
 
 **Example**
 
@@ -110,13 +110,13 @@ Since version 1.2, you can also update the options at runTime by setting `__pers
 interface StoreWithOptions {
 	count: number;
 	_count: number;
-	__persistNSyncOptions: PersistNSyncOptionsType;
+	__persistNSyncOptions: PersistNSyncRuntimeOptions;
 	setCount: (c: number) => void;
 	set_Count: (c: number) => void;
-	setOptions: (__persistNSyncOptions: PersistNSyncOptionsType) => void;
+	setOptions: (__persistNSyncOptions: PersistNSyncRuntimeOptions) => void;
 }
 
-const defaultOptions = { name: "example", include: [/count/], exclude: [/^_/] };
+const defaultOptions = { include: [/count/], exclude: [/^_/] };
 
 export const useStoreWithOptions = create<StoreWithOptions>(
 	persistNSync(
@@ -128,7 +128,7 @@ export const useStoreWithOptions = create<StoreWithOptions>(
 			set_Count: _count => set(state => ({ ...state, _count })),
 			setOptions: __persistNSyncOptions => set(state => ({ ...state, __persistNSyncOptions })),
 		}),
-		defaultOptions,
+		{ name: "example", ...defaultOptions },
 	),
 );
 ```
